@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz cumpleaños Iker — Recetario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FFF6E6;
+    --paper-dark: #FFE9BE;
+    --paper-darker: #FBDA9A;
+    --teal-deep: #164A42;
+    --teal-mid: #2E8E7C;
+    --mustard: #F2A93B;
+    --tomato: #E85D3F;
+    --pink: #F2779C;
+    --purple: #7C5CBF;
+    --ink: #2B221A;
+    --ink-soft: #6B5D4C;
+    --radius-card: 16px;
+    --shadow-soft: 0 6px 18px rgba(43, 34, 26, 0.16);
+    --shadow-lift: 0 16px 34px rgba(43, 34, 26, 0.26);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Work Sans", system-ui, sans-serif;
+    color: var(--ink);
+    line-height: 1.5;
+    position: relative;
+    overflow-x: hidden;
+    background: linear-gradient(120deg, #FFF6E6, #FFE9C7, #FCE0D8, #FFF1DA);
+    background-size: 300% 300%;
+    animation: gradientShift 16s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ---------- Confeti / globos flotando ---------- */
+
+  .floaters {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .floater {
+    position: absolute;
+    bottom: -60px;
+    font-size: 1.8rem;
+    opacity: 0.75;
+    animation: floatUp linear infinite;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.8; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+  }
+
+  .corkboard {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+  }
+
+  /* ---------- Header / Hero ---------- */
+
+  .hero {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 46px;
+    animation: dropIn 0.7s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+
+  @keyframes dropIn {
+    from { opacity: 0; transform: translateY(-24px) rotate(-1deg); }
+    to   { opacity: 1; transform: translateY(0) rotate(-0.6deg); }
+  }
+
+  .hero-card {
+    position: relative;
+    background: var(--paper-dark);
+    border: 1px solid var(--paper-darker);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-lift);
+    padding: 40px 44px 34px;
+    max-width: 640px;
+    text-align: center;
+    transform: rotate(-0.6deg);
+  }
+
+  .hero-eyebrow {
+    margin: 0 0 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--teal-mid);
+  }
+
+  .hero-title {
+    margin: 0 0 14px;
+    font-family: "Fraunces", serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 2.9rem);
+    color: var(--ink);
+    line-height: 1.08;
+  }
+
+  .hero-name {
+    font-family: "Caveat", cursive;
+    font-weight: 700;
+    font-size: 1.5em;
+    background: linear-gradient(90deg, var(--tomato), var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+    transform: rotate(-2deg);
+  }
+
+  .hero-note {
+    margin: 0 auto;
+    max-width: 46ch;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+  }
+
+  .hero-pin {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff9a76, var(--tomato) 70%);
+    box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50%      { transform: translateX(-50%) scale(1.25); }
+  }
+
+  /* ---------- Tabs ---------- */
+
+  .tab-box {
+    margin-bottom: -1px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .tabs {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin: 0;
+    padding: 0 6px;
+  }
+
+  .tab-skeleton {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    padding: 10px 4px;
+  }
+
+  .tab-btn {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--teal-deep);
+    background: var(--paper-darker);
+    border: 1px solid transparent;
+    border-bottom: none;
+    padding: 10px 18px 12px;
+    border-radius: 12px 12px 0 0;
+    cursor: pointer;
+    transform: translateY(6px);
+    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .tab-btn:hover {
+    transform: translateY(1px) scale(1.03);
+    background: var(--mustard);
+    color: var(--ink);
+  }
+
+  .tab-btn:focus-visible { outline: 3px solid var(--teal-mid); outline-offset: 2px; }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--teal-deep), var(--teal-mid));
+    color: var(--paper);
+    transform: translateY(0);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* ---------- Recipe box ---------- */
+
+  .recipe-box {
+    position: relative;
+    background: linear-gradient(160deg, var(--teal-deep), #12362F 120%);
+    border-radius: 4px 18px 18px 18px;
+    padding: 28px 26px 32px;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .recipe-box-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed rgba(255, 246, 230, 0.25);
+  }
+
+  .recipe-box-header h2 {
+    margin: 0;
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    color: var(--paper);
+    font-size: 1.4rem;
+  }
+
+  .muted { color: rgba(255, 246, 230, 0.65); font-size: 0.9rem; margin: 0; }
+
+  .loading-msg, .error-msg {
+    color: var(--paper);
+    padding: 20px 4px;
+  }
+
+  .loading-msg::after {
+    content: "";
+    display: inline-block;
+    width: 10px; height: 10px;
+    margin-left: 8px;
+    border-radius: 50%;
+    background: var(--mustard);
+    animation: blink 1s ease-in-out infinite;
+  }
+
+  @keyframes blink { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+  .error-msg { color: #ffcdb8; }
+
+  /* ---------- Meals grid & recipe cards ---------- */
+
+  .meals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .recipe-card {
+    background: var(--paper);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 2px dashed transparent;
+    transition: border-color 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    animation: cardIn 0.5s ease forwards;
+  }
+
+  @keyframes cardIn {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .recipe-card[open] {
+    border-color: var(--tomato);
+    grid-column: 1 / -1;
+    transform: none;
+  }
+
+  .recipe-summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px;
+  }
+
+  .recipe-summary::-webkit-details-marker { display: none; }
+
+  .thumb-wrap {
+    flex: none;
+    width: 68px;
+    height: 68px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--paper-darker);
+  }
+
+  .thumb {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .recipe-summary:hover .thumb { transform: scale(1.08); }
+
+  .summary-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+
+  .meal-name {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 1.02rem;
+    line-height: 1.2;
+  }
+
+  .open-hint { font-size: 0.78rem; color: var(--teal-mid); font-weight: 600; }
+  .recipe-card[open] .open-hint::after { content: " (tocá para cerrar)"; }
+
+  .recipe-body {
+    padding: 6px 20px 22px;
+    border-top: 1px dashed var(--paper-darker);
+    margin-top: 4px;
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 220px 1fr;
+    animation: bodyIn 0.35s ease both;
+  }
+
+  @keyframes bodyIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 620px) { .recipe-body { grid-template-columns: 1fr; } }
+
+  .recipe-loading { color: var(--ink-soft); padding-top: 14px; }
+
+  .recipe-photo {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    display: block;
+  }
+
+  .recipe-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+
+  .badge {
+    background: var(--mustard);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .badge.alt { background: var(--teal-mid); color: var(--paper); }
+  .badge.pink { background: var(--pink); color: white; }
+
+  .section-label {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    color: var(--tomato);
+    font-size: 0.95rem;
+    margin: 0 0 8px;
+    padding-top: 14px;
+  }
+
+  .ingredients-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+
+  .ingredients-list li {
+    font-size: 0.92rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px dotted var(--paper-darker);
+    padding-bottom: 4px;
+  }
+
+  .ingredients-list li span:last-child { color: var(--ink-soft); white-space: nowrap; }
+
+  .instructions { font-size: 0.95rem; color: var(--ink); white-space: pre-line; }
+
+  .recipe-links { margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .recipe-links a {
+    color: var(--teal-mid);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--teal-mid);
+  }
+
+  .recipe-links a:hover { color: var(--tomato); border-color: var(--tomato); }
+
+  /* ---------- Footer ---------- */
+
+  .footer { text-align: center; margin-top: 34px; color: var(--ink-soft); font-size: 0.85rem; }
+  .footer a { color: var(--teal-mid); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    body { animation: none; }
+    .tab-btn, .recipe-card, .thumb { transition: none; }
+    .hero, .recipe-card, .recipe-body, .hero-pin, .loading-msg::after { animation: none; }
+    .floaters { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+  <div class="corkboard">
+
+    <header class="hero">
+      <div class="hero-card">
+        <p class="hero-eyebrow">Recetas gounet para mi papus</p>
+        <h1 class="hero-title">
+          ¡Feliz cumpleaños,<br><span class="hero-name">Iker</span>!
+        </h1>
+        <p class="hero-note">
+      Toma, para que cocines mi perrita te quiero mucho bro tu ya sabes si necesitas una ayuda o un papu aqui estoy siempre y te espero aqui para jugar un mortal kombat 10 los dos 
+        </p>
+      </div>
+      <div class="hero-pin" aria-hidden="true"></div>
+    </header>
+
+    <nav class="tab-box" aria-label="Categorías de comida">
+      <ul id="tabs" class="tabs">
+        <li class="tab-skeleton">cargando categorías…</li>
+      </ul>
+    </nav>
+
+    <main class="recipe-box">
+      <div class="recipe-box-header">
+        <h2 id="category-title">Elegí una categoría</h2>
+        <p id="category-count" class="muted"></p>
+      </div>
+
+      <div id="meals-grid" class="meals-grid" aria-live="polite">
+        <p class="loading-msg">Buscando recetas ricas</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Recetas cortesía de <a href="https://www.themealdb.com/" target="_blank" rel="noopener">TheMealDB</a> · hecho con cariño para Iker 🎂</p>
+    </footer>
+
+  </div>
+
+  <template id="recipe-card-template">
+    <details class="recipe-card">
+      <summary class="recipe-summary">
+        <span class="thumb-wrap">
+          <img class="thumb" alt="" loading="lazy">
+        </span>
+        <span class="summary-text">
+          <span class="meal-name"></span>
+          <span class="open-hint">tocá para ver la receta ▾</span>
+        </span>
+      </summary>
+      <div class="recipe-body">
+        <p class="recipe-loading">Trayendo ingredientes y preparación…</p>
+      </div>
+    </details>
+  </template>
+
+  <script>
+    // ==========================================================
+    // Recetario de cumpleaños — usa TheMealDB (API gratuita, sin key)
+    // Docs: https://www.themealdb.com/api.php
+    // Todo en un solo archivo para que no se rompa ninguna ruta.
+    // ==========================================================
+
+    const API_BASE = "https://www.themealdb.com/api/json/v1/1";
+    const TRANSLATE_ENDPOINT = "https://api.mymemory.translated.net/get";
+
+    const tabsEl = document.getElementById("tabs");
+    const mealsGridEl = document.getElementById("meals-grid");
+    const categoryTitleEl = document.getElementById("category-title");
+    const categoryCountEl = document.getElementById("category-count");
+    const cardTemplate = document.getElementById("recipe-card-template");
+    const detailCache = new Map();
+    const translationCache = new Map();
+
+    // Nombres de categoría y de país que trae la API (siempre en inglés).
+    // Los traducimos con un diccionario fijo: es instantáneo y no depende
+    // de ningún servicio externo. El valor en inglés se sigue usando para
+    // pedirle los datos a la API; solo lo que se muestra cambia a español.
+    const CATEGORY_ES = {
+      "Beef": "Carne de res", "Chicken": "Pollo", "Dessert": "Postre",
+      "Lamb": "Cordero", "Miscellaneous": "Miscelánea", "Pasta": "Pasta",
+      "Pork": "Cerdo", "Seafood": "Mariscos", "Side": "Guarnición",
+      "Starter": "Entrada", "Vegan": "Vegano", "Vegetarian": "Vegetariano",
+      "Breakfast": "Desayuno", "Goat": "Cabra",
+    };
+
+    const AREA_ES = {
+      "American": "Estadounidense", "British": "Británica", "Canadian": "Canadiense",
+      "Chinese": "China", "Croatian": "Croata", "Dutch": "Neerlandesa",
+      "Egyptian": "Egipcia", "Filipino": "Filipina", "French": "Francesa",
+      "Greek": "Griega", "Indian": "India", "Irish": "Irlandesa",
+      "Italian": "Italiana", "Jamaican": "Jamaicana", "Japanese": "Japonesa",
+      "Kenyan": "Keniana", "Malaysian": "Malaya", "Mexican": "Mexicana",
+      "Moroccan": "Marroquí", "Polish": "Polaca", "Portuguese": "Portuguesa",
+      "Russian": "Rusa", "Spanish": "Española", "Thai": "Tailandesa",
+      "Tunisian": "Tunecina", "Turkish": "Turca", "Ukrainian": "Ucraniana",
+      "Uruguayan": "Uruguaya", "Vietnamese": "Vietnamita",
+    };
+
+    // Traduce texto libre (nombres de platos, ingredientes, preparación)
+    // usando MyMemory, una API de traducción gratuita sin necesidad de key.
+    // Si falla o no hay internet para el servicio, devuelve el texto original
+    // para que la página nunca se rompa por esto.
+    async function translateText(text) {
+      const clean = (text ?? "").trim();
+      if (!clean) return clean;
+      if (translationCache.has(clean)) return translationCache.get(clean);
+
+      try {
+        const url = `${TRANSLATE_ENDPOINT}?q=${encodeURIComponent(clean)}&langpair=en|es`;
+        const res = await fetchWithTimeout(url, 8000);
+        const translated = res?.responseData?.translatedText;
+        const finalText = translated && translated.trim() ? translated : clean;
+        translationCache.set(clean, finalText);
+        return finalText;
+      } catch {
+        translationCache.set(clean, clean);
+        return clean;
+      }
+    }
+
+    // Divide textos largos (la preparación) en oraciones de hasta ~450
+    // caracteres, porque la API de traducción gratuita no acepta textos
+    // muy largos en una sola petición, y traduce cada parte.
+    function splitIntoChunks(text, maxLen = 450) {
+      const sentences = text.split(/(?<=[.?!])\s+/);
+      const chunks = [];
+      let current = "";
+      for (const s of sentences) {
+        if ((current + " " + s).trim().length > maxLen) {
+          if (current) chunks.push(current.trim());
+          current = s;
+        } else {
+          current = (current + " " + s).trim();
+        }
+      }
+      if (current) chunks.push(current.trim());
+      return chunks.length ? chunks : [text];
+    }
+
+    async function translateLong(text) {
+      if (!text) return text;
+      const clean = text.trim();
+      if (translationCache.has(clean)) return translationCache.get(clean);
+      const chunks = splitIntoChunks(clean);
+      const translatedChunks = await Promise.all(chunks.map((c) => translateText(c)));
+      const joined = translatedChunks.join(" ");
+      translationCache.set(clean, joined);
+      return joined;
+    }
+
+    initFloaters();
+    init();
+
+    async function init() {
+      try {
+        const categories = await fetchWithTimeout(`${API_BASE}/categories.php`);
+        const list = categories.categories ?? [];
+        renderTabs(list);
+        if (list.length > 0) {
+          selectCategory(list[0].strCategory, tabsEl.querySelector(".tab-btn"));
+        } else {
+          throw new Error("Sin categorías");
+        }
+      } catch (err) {
+        console.error(err);
+        tabsEl.innerHTML = `<li class="tab-skeleton">No se pudo conectar con la API 😕 — revisá tu conexión a internet y volvé a cargar la página.</li>`;
+        mealsGridEl.innerHTML = `<p class="error-msg">No se pudieron traer las recetas. Si estás abriendo el archivo con doble clic, probá igual: esta página no necesita servidor, solo conexión a internet.</p>`;
+      }
+    }
+
+    async function fetchWithTimeout(url, ms = 10000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function renderTabs(categories) {
+      tabsEl.innerHTML = "";
+      categories.forEach((cat) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.className = "tab-btn";
+        btn.type = "button";
+        btn.textContent = CATEGORY_ES[cat.strCategory] || cat.strCategory;
+        btn.addEventListener("click", () => selectCategory(cat.strCategory, btn));
+        li.appendChild(btn);
+        tabsEl.appendChild(li);
+      });
+    }
+
+    function selectCategory(categoryName, btnEl) {
+      tabsEl.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      categoryTitleEl.textContent = CATEGORY_ES[categoryName] || categoryName;
+      loadMeals(categoryName);
+    }
+
+    async function loadMeals(categoryName) {
+      const displayName = CATEGORY_ES[categoryName] || categoryName;
+      mealsGridEl.innerHTML = `<p class="loading-msg">Buscando recetas de "${displayName}"</p>`;
+      categoryCountEl.textContent = "";
+
+      try {
+        const data = await fetchWithTimeout(`${API_BASE}/filter.php?c=${encodeURIComponent(categoryName)}`);
+        const meals = data.meals ?? [];
+        categoryCountEl.textContent = `${meals.length} receta${meals.length === 1 ? "" : "s"}`;
+        renderMeals(meals);
+      } catch (err) {
+        console.error(err);
+        mealsGridEl.innerHTML = `<p class="error-msg">No se pudieron cargar las recetas. Probá de nuevo. 😕</p>`;
+      }
+    }
+
+    function renderMeals(meals) {
+      mealsGridEl.innerHTML = "";
+
+      if (meals.length === 0) {
+        mealsGridEl.innerHTML = `<p class="loading-msg">No hay recetas en esta categoría.</p>`;
+        return;
+      }
+
+      meals.forEach((meal, i) => {
+        const node = cardTemplate.content.cloneNode(true);
+        const details = node.querySelector(".recipe-card");
+        const img = node.querySelector(".thumb");
+        const name = node.querySelector(".meal-name");
+
+        details.style.animationDelay = `${Math.min(i * 0.04, 0.6)}s`;
+        img.src = `${meal.strMealThumb}/preview`;
+        img.alt = meal.strMeal;
+        name.textContent = meal.strMeal;
+        details.dataset.id = meal.idMeal;
+
+        // Traducimos el nombre en segundo plano y lo actualizamos cuando
+        // llega, así la grilla no se queda esperando a que traduzcan todo.
+        translateText(meal.strMeal).then((es) => {
+          name.textContent = es;
+          img.alt = es;
+        });
+
+        details.addEventListener("toggle", () => {
+          if (details.open) loadRecipeDetail(meal.idMeal, details.querySelector(".recipe-body"));
+        });
+
+        mealsGridEl.appendChild(node);
+      });
+    }
+
+    async function loadRecipeDetail(id, containerEl) {
+      if (detailCache.has(id)) {
+        containerEl.innerHTML = detailCache.get(id);
+        return;
+      }
+
+      containerEl.innerHTML = `<p class="recipe-loading">Trayendo la receta y traduciéndola al español…</p>`;
+
+      try {
+        const data = await fetchWithTimeout(`${API_BASE}/lookup.php?i=${id}`);
+        const meal = data.meals?.[0];
+
+        if (!meal) {
+          containerEl.innerHTML = `<p class="error-msg">No se encontró esta receta.</p>`;
+          return;
+        }
+
+        const html = await buildRecipeHTML(meal);
+        detailCache.set(id, html);
+        containerEl.innerHTML = html;
+      } catch (err) {
+        console.error(err);
+        containerEl.innerHTML = `<p class="error-msg">No se pudo cargar la receta. Probá de nuevo. 😕</p>`;
+      }
+    }
+
+    async function buildRecipeHTML(meal) {
+      const ingredients = getIngredients(meal);
+      const mealNameEs = await translateText(meal.strMeal);
+
+      // Traducimos todos los ingredientes y medidas en paralelo para que
+      // sea rápido, y la preparación (más larga) por su cuenta.
+      const [translatedIngredients, instructionsEs] = await Promise.all([
+        Promise.all(
+          ingredients.map(async (ing) => ({
+            name: await translateText(ing.name),
+            measure: ing.measure ? await translateText(ing.measure) : "",
+          }))
+        ),
+        translateLong(meal.strInstructions),
+      ]);
+
+      const ingredientsHTML = translatedIngredients
+        .map((ing) => `<li><span>${escapeHTML(ing.name)}</span><span>${escapeHTML(ing.measure)}</span></li>`)
+        .join("");
+
+      const areaEs = AREA_ES[meal.strArea] || meal.strArea;
+      const categoryEs = CATEGORY_ES[meal.strCategory] || meal.strCategory;
+      const badgeClasses = ["", " alt", " pink"];
+      const badges = [areaEs, categoryEs]
+        .filter(Boolean)
+        .map((b, i) => `<span class="badge${badgeClasses[i] ?? ""}">${escapeHTML(b)}</span>`)
+        .join("");
+
+      const links = [];
+      if (meal.strYoutube) links.push(`<a href="${meal.strYoutube}" target="_blank" rel="noopener">▶ Ver video</a>`);
+      if (meal.strSource) links.push(`<a href="${meal.strSource}" target="_blank" rel="noopener">🔗 Fuente original</a>`);
+
+      return `
+        <div class="recipe-photo-col">
+          <img class="recipe-photo" src="${meal.strMealThumb}" alt="${escapeHTML(mealNameEs)}" loading="lazy">
+          <div class="recipe-meta">${badges}</div>
+        </div>
+        <div class="recipe-text-col">
+          <h3 class="section-label">Ingredientes</h3>
+          <ul class="ingredients-list">${ingredientsHTML}</ul>
+
+          <h3 class="section-label">Preparación</h3>
+          <p class="instructions">${escapeHTML(instructionsEs)}</p>
+
+          ${links.length ? `<div class="recipe-links">${links.join("")}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function getIngredients(meal) {
+      const list = [];
+      for (let i = 1; i <= 20; i++) {
+        const name = meal[`strIngredient${i}`];
+        const measure = meal[`strMeasure${i}`];
+        if (name && name.trim()) list.push({ name: name.trim(), measure: (measure || "").trim() });
+      }
+      return list;
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str ?? "";
+      return div.innerHTML;
+    }
+
+    // ---------- Decoración: globos y confeti flotando ----------
+    function initFloaters() {
+      const emojis = ["🎈", "🎉", "🍰", "✨", "🧁", "🎂"];
+      const container = document.getElementById("floaters");
+      const count = 16;
+
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement("span");
+        span.className = "floater";
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.left = `${Math.random() * 100}%`;
+        span.style.fontSize = `${1.2 + Math.random() * 1.6}rem`;
+        span.style.animationDuration = `${10 + Math.random() * 10}s`;
+        span.style.animationDelay = `${Math.random() * 12}s`;
+        container.appendChild(span);
+      }
+    }
+  </script>
+</body>
+</html>
